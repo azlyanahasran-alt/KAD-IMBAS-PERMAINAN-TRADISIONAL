@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERMAINAN KAD IMBAS</title>
+    <style>
+        /* Gaya Am dan Latar Belakang */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff; /* Warna Biru Muda/Celeste yang ceria */
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Tajuk */
+        h1 {
+            color: #ff6347; /* Merah Jambu Tomat */
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #ffd700; /* Garisan Emas */
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Bekas Kad Imbas */
+        .flashcard-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Gaya Kotak Segiempat (Kad Imbas) */
+        .flashcard {
+            width: 150px;
+            height: 150px;
+            background-color: #ffffff; /* Latar Putih */
+            border: 5px solid #4682b4; /* Sempadan Biru Keluli */
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #4682b4;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            user-select: none; /* Elakkan teks dipilih */
+        }
+
+        .flashcard:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            background-color: #e0ffff; /* Biru Muda Pucat semasa hover */
+        }
+
+        .flashcard:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Bekas Paparan Gambar */
+        #image-display {
+            margin-top: 20px;
+            min-height: 350px; /* Jarak minimum untuk mengelakkan lonjakan kandungan */
+        }
+
+        #image-display img {
+            max-width: 100%;
+            max-height: 350px;
+            border: 8px solid #3cb371; /* Sempadan Hijau Laut Sederhana */
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            display: none; /* Sembunyikan semua gambar pada permulaan */
+            margin: 0 auto;
+        }
+
+        /* Untuk paparan pada peranti yang lebih kecil */
+        @media (max-width: 600px) {
+            .flashcard {
+                width: 120px;
+                height: 120px;
+                font-size: 1.3em;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PERMAINAN KAD IMBAS 🪁</h1>
+
+    <div class="flashcard-container">
+        <div class="flashcard" data-game="wau" onclick="displayImage('wau')">WAU</div>
+        <div class="flashcard" data-game="congkak" onclick="displayImage('congkak')">CONGKAK</div>
+        <div class="flashcard" data-game="gasing" onclick="displayImage('gasing')">GASING</div>
+        <div class="flashcard" data-game="guli" onclick="displayImage('guli')">GULI</div>
+        <div class="flashcard" data-game="baling_selipar" onclick="displayImage('baling_selipar')">BALING SELIPAR</div>
+    </div>
+
+    <div id="image-display">
+        <img id="img-wau" src="https://i.imgur.com/e80r3Ym.jpeg" alt="Gambar Wau" title="Wau: Layang-layang tradisional" />
+        <img id="img-congkak" src="https://i.imgur.com/1Gv2x7q.jpeg" alt="Gambar Congkak" title="Congkak: Permainan papan berlubang" />
+        <img id="img-gasing" src="https://i.imgur.com/w2Y7h3x.jpeg" alt="Gambar Gasing" title="Gasing: Permainan memutar" />
+        <img id="img-guli" src="https://i.imgur.com/rN9z8Lg.jpeg" alt="Gambar Guli" title="Guli: Permainan biji kaca" />
+        <img id="img-baling_selipar" src="https://i.imgur.com/2YjVqXo.jpeg" alt="Gambar Baling Selipar" title="Baling Selipar: Permainan luar menggunakan selipar" />
+    </div>
+
+    <script>
+        function displayImage(gameId) {
+            // Sembunyikan semua gambar terlebih dahulu
+            const images = document.querySelectorAll('#image-display img');
+            images.forEach(img => {
+                img.style.display = 'none';
+            });
+
+            // Paparkan gambar yang sepadan dengan ID permainan
+            const selectedImage = document.getElementById(`img-${gameId}`);
+            if (selectedImage) {
+                selectedImage.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
